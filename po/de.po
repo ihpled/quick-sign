@@ -1,0 +1,483 @@
+# German translations for Quick Sign.
+msgid ""
+msgstr ""
+"Project-Id-Version: quick-sign 0.1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "snapped"
+msgstr "ausgerichtet"
+
+msgid "PDF file not found: {path}"
+msgstr "PDF-Datei nicht gefunden: {path}"
+
+msgid "Could not open PDF: {path}"
+msgstr "PDF konnte nicht geöffnet werden: {path}"
+
+msgid "signed"
+msgstr "signiert"
+
+msgid "Signature"
+msgstr "Unterschrift"
+
+msgid "Signature Library"
+msgstr "Unterschriften"
+
+msgid "Add signature from image…"
+msgstr "Unterschrift aus Bild hinzufügen…"
+
+msgid "No saved signatures"
+msgstr "Keine gespeicherten Unterschriften"
+
+msgid "Import a PNG, JPG, or SVG image of your signature: you can remove the white background in one click."
+msgstr "Importieren Sie ein PNG-, JPG- oder SVG-Bild Ihrer Unterschrift: Der weiße Hintergrund lässt sich mit einem Klick entfernen."
+
+msgid "Add Signature…"
+msgstr "Unterschrift hinzufügen…"
+
+msgid ""
+"Click or drag a signature onto the PDF.\n"
+"Hold Alt to place without snapping."
+msgstr ""
+"Klicken oder ziehen Sie eine Unterschrift auf das PDF.\n"
+"Halten Sie Alt gedrückt, um frei zu platzieren."
+
+msgid "Show/hide signature library (F9)"
+msgstr "Unterschriftenleiste ein-/ausblenden (F9)"
+
+msgid "Open PDF (Ctrl+O)"
+msgstr "PDF öffnen (Strg+O)"
+
+msgid "Select and move (Esc)"
+msgstr "Auswählen und verschieben (Esc)"
+
+msgid "Insert text with automatic font and alignment"
+msgstr "Text mit automatischer Schriftart und Ausrichtung einfügen"
+
+msgid "Insert today's date"
+msgstr "Heutiges Datum einfügen"
+
+msgid "Insert checkmark (✓ / ✗)"
+msgstr "Häkchen einfügen (✓ / ✗)"
+
+msgid "Overwrite Original PDF"
+msgstr "Original-PDF überschreiben"
+
+msgid "Switch Checkmark Symbol (✓ / ✗)"
+msgstr "Häkchen-Symbol wechseln (✓ / ✗)"
+
+msgid "Keyboard Shortcuts"
+msgstr "Tastenkürzel"
+
+msgid "About Quick Sign"
+msgstr "Über Quick Sign"
+
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+msgid "Save Copy…"
+msgstr "Kopie speichern…"
+
+msgid "Save a signed copy of the PDF (Ctrl+S)"
+msgstr "Signierte Kopie des PDFs speichern (Strg+S)"
+
+msgid "Undo (Ctrl+Z)"
+msgstr "Rückgängig (Strg+Z)"
+
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr "Wiederholen (Strg+Umschalt+Z)"
+
+msgid "Sign a PDF in seconds"
+msgstr "PDF in Sekunden unterschreiben"
+
+msgid ""
+"Drag a PDF file here or open one from your computer.\n"
+"You can add signatures, auto-aligned text, dates, and checkmarks."
+msgstr ""
+"Ziehen Sie eine PDF-Datei hierher oder öffnen Sie eine von Ihrem Computer.\n"
+"Sie können Unterschriften, automatisch ausgerichteten Text, Daten und Häkchen hinzufügen."
+
+msgid "Open PDF…"
+msgstr "PDF öffnen…"
+
+msgid "Previous page (Page Up)"
+msgstr "Vorherige Seite (Bild↑)"
+
+msgid "Next page (Page Down)"
+msgstr "Nächste Seite (Bild↓)"
+
+msgid "Zoom out (Ctrl+-)"
+msgstr "Verkleinern (Strg+-)"
+
+msgid "Fit to width (Ctrl+0)"
+msgstr "An Breite anpassen (Strg+0)"
+
+msgid "Zoom in (Ctrl++)"
+msgstr "Vergrößern (Strg++)"
+
+msgid "Unsupported format: drop a PDF or a signature image."
+msgstr "Nicht unterstütztes Format: Ziehen Sie ein PDF oder ein Unterschriftenbild hierher."
+
+msgid "Default signature"
+msgstr "Standard-Unterschrift"
+
+msgid "Signature actions"
+msgstr "Aktionen für Unterschrift"
+
+msgid "Set as Default"
+msgstr "Als Standard festlegen"
+
+msgid "Signature Settings…"
+msgstr "Unterschrift-Einstellungen…"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Click or drag “{name}” onto the PDF"
+msgstr "„{name}“ anklicken oder auf das PDF ziehen"
+
+msgid "Open a PDF first to place this signature."
+msgstr "Öffnen Sie zuerst ein PDF, um diese Unterschrift zu platzieren."
+
+msgid "Signature settings updated."
+msgstr "Unterschrift-Einstellungen aktualisiert."
+
+msgid "Delete “{name}”?"
+msgstr "„{name}“ löschen?"
+
+msgid "The signature will be removed from the local library."
+msgstr "Die Unterschrift wird aus der lokalen Bibliothek entfernt."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Could not open PDF: {error}"
+msgstr "PDF konnte nicht geöffnet werden: {error}"
+
+msgid "Analyzing page layout…"
+msgstr "Seitenlayout wird analysiert…"
+
+msgid "Open PDF"
+msgstr "PDF öffnen"
+
+msgid "PDF Documents"
+msgstr "PDF-Dokumente"
+
+msgid "Select Signature Image"
+msgstr "Unterschriftenbild auswählen"
+
+msgid "Images (PNG, JPEG, WebP, SVG)"
+msgstr "Bilder (PNG, JPEG, WebP, SVG)"
+
+msgid "Could not load image: {error}"
+msgstr "Bild konnte nicht geladen werden: {error}"
+
+msgid "Signature “{name}” saved to library."
+msgstr "Unterschrift „{name}“ in der Bibliothek gespeichert."
+
+msgid "Save Signed Copy"
+msgstr "Signierte Kopie speichern"
+
+msgid "Overwrite original PDF?"
+msgstr "Original-PDF überschreiben?"
+
+msgid "Changes will be saved directly to “{name}”."
+msgstr "Änderungen werden direkt in „{name}“ gespeichert."
+
+msgid "Overwrite"
+msgstr "Überschreiben"
+
+msgid "Error while saving: {error}"
+msgstr "Fehler beim Speichern: {error}"
+
+msgid "Saved: {name}"
+msgstr "Gespeichert: {name}"
+
+msgid "Open Folder"
+msgstr "Ordner öffnen"
+
+msgid "Checkmark symbol set to {symbol}"
+msgstr "Häkchen-Symbol auf {symbol} geändert"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Save signed copy"
+msgstr "Signierte Kopie speichern"
+
+msgid "Overwrite original PDF"
+msgstr "Original-PDF überschreiben"
+
+msgid "Show/hide signature library"
+msgstr "Unterschriftenleiste ein-/ausblenden"
+
+msgid "Editing & Placement"
+msgstr "Bearbeiten & Platzieren"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Redo"
+msgstr "Wiederholen"
+
+msgid "Delete selected item"
+msgstr "Ausgewähltes Element löschen"
+
+msgid "Return to Select tool"
+msgstr "Zum Auswahlwerkzeug zurückkehren"
+
+msgid "Disable magnetic snapping (while clicking/dragging)"
+msgstr "Magnetisches Einrasten deaktivieren (beim Klicken/Ziehen)"
+
+msgid "Navigation & Zoom"
+msgstr "Navigation & Zoom"
+
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+msgid "Fit to width"
+msgstr "An Breite anpassen"
+
+msgid "Fast PDF signing and smart form filling for GNOME."
+msgstr "Schnelles Signieren von PDFs und intelligentes Ausfüllen von Formularen für GNOME."
+
+msgid "Click on the document to place the signature (Shift for multiple · Alt for free placement)"
+msgstr "Auf das Dokument klicken, um die Unterschrift zu platzieren (Umschalt für mehrere · Alt für freie Positionierung)"
+
+msgid "Existing text: drag to move · double-click to edit · Delete to remove"
+msgstr "Vorhandener Text: ziehen zum Verschieben · Doppelklick zum Bearbeiten · Entf zum Löschen"
+
+msgid "Click on a line or blank space to type · Alt disables automatic snapping"
+msgstr "Auf eine Linie oder freie Fläche klicken zum Schreiben · Alt deaktiviert das automatische Einrasten"
+
+msgid "Click on the document to insert today's date · Alt disables snapping"
+msgstr "Auf das Dokument klicken, um das heutige Datum einzufügen · Alt deaktiviert das Einrasten"
+
+msgid "Click on a checkbox to place “{symbol}”"
+msgstr "Auf ein Kontrollkästchen klicken, um „{symbol}“ einzufügen"
+
+msgid "{count} item placed"
+msgid_plural "{count} items placed"
+msgstr[0] "{count} Element platziert"
+msgstr[1] "{count} Elemente platziert"
+
+msgid "Scanned page"
+msgstr "Gescannte Seite"
+
+msgid "Detected text: {font} {size:g} pt"
+msgstr "Erkannter Text: {font} {size:g} pt"
+
+msgid "{count} fillable field"
+msgid_plural "{count} fillable fields"
+msgstr[0] "{count} ausfüllbares Feld"
+msgstr[1] "{count} ausfüllbare Felder"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Import Signature"
+msgstr "Unterschrift importieren"
+
+msgid "Save Signature"
+msgstr "Unterschrift speichern"
+
+msgid "Signature Name"
+msgstr "Name der Unterschrift"
+
+msgid "My Signature"
+msgstr "Meine Unterschrift"
+
+msgid "Automatic Cleanup"
+msgstr "Automatische Bereinigung"
+
+msgid "Remove Light Background"
+msgstr "Hellen Hintergrund entfernen"
+
+msgid "Makes white paper from scans or photos transparent"
+msgstr "Macht weißes Papier aus Scans oder Fotos transparent"
+
+msgid "Background Sensitivity"
+msgstr "Hintergrund-Empfindlichkeit"
+
+msgid "Lower for shaded photos, higher for faint strokes"
+msgstr "Niedriger bei schattigen Fotos, höher bei schwachen Strichen"
+
+msgid "Auto-Crop Margins"
+msgstr "Ränder automatisch zuschneiden"
+
+msgid "Trims empty space around the signature"
+msgstr "Entfernt leeren Platz rund um die Unterschrift"
+
+msgid "Ink Color"
+msgstr "Tintenfarbe"
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "Ink Blue"
+msgstr "Tintenblau"
+
+msgid "Baseline Offset"
+msgstr "Grundlinien-Versatz"
+
+msgid "Align the dashed line with where your signature rests"
+msgstr "Richten Sie die gestrichelte Linie an der Basis Ihrer Unterschrift aus"
+
+msgid "Signature Settings"
+msgstr "Unterschrift-Einstellungen"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Dark Gray"
+msgstr "Dunkelgrau"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Type text…"
+msgstr "Text eingeben…"
+
+msgid "Font"
+msgstr "Schriftart"
+
+msgid "Font Size (pt)"
+msgstr "Schriftgröße (pt)"
+
+msgid "B"
+msgstr "F"
+
+msgid "Bold"
+msgstr "Fett"
+
+msgid "I"
+msgstr "K"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Text Color"
+msgstr "Textfarbe"
+
+msgid "Delete Text"
+msgstr "Text löschen"
+
+msgid "Export Final Copy (No Metadata)…"
+msgstr "Endgültige Kopie exportieren (ohne Metadaten)…"
+
+msgid "Remove Editable Metadata"
+msgstr "Bearbeitungs-Metadaten entfernen"
+
+msgid "Keep Editable in Quick Sign"
+msgstr "In Quick Sign bearbeitbar behalten"
+
+msgid "Editable Quick Sign data restored — previous items can be moved or edited"
+msgstr "Bearbeitbare Quick-Sign-Daten wiederhergestellt — bisherige Elemente können verschoben oder bearbeitet werden"
+
+msgid "Remove Metadata"
+msgstr "Metadaten entfernen"
+
+msgid "Export Final Copy (No Metadata)"
+msgstr "Endgültige Kopie exportieren (ohne Metadaten)"
+
+msgid "Remove editable metadata?"
+msgstr "Bearbeitungs-Metadaten entfernen?"
+
+msgid "“{name}” will look identical, but previously placed signatures and text will no longer be editable in Quick Sign."
+msgstr "„{name}“ bleibt optisch identisch, aber bereits platzierte Unterschriften und Texte sind in Quick Sign nicht mehr bearbeitbar."
+
+msgid "Editable metadata removed."
+msgstr "Bearbeitungs-Metadaten entfernt."
+
+msgid "Saved PDFs will stay editable in Quick Sign."
+msgstr "Gespeicherte PDFs bleiben in Quick Sign bearbeitbar."
+
+msgid "Saved PDFs will be exported without Quick Sign metadata."
+msgstr "Gespeicherte PDFs werden ohne Quick-Sign-Metadaten exportiert."
+
+msgid "Saving will include Quick Sign metadata so you can edit this PDF later"
+msgstr "Beim Speichern werden Quick-Sign-Metadaten eingebettet, um das PDF später weiterzubearbeiten"
+
+msgid "Don't Include"
+msgstr "Nicht einbetten"
+
+msgid "Save PDF"
+msgstr "PDF speichern"
+
+msgid "File Name"
+msgstr "Dateiname"
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "Choose…"
+msgstr "Auswählen…"
+
+msgid "Include Editable Metadata"
+msgstr "Bearbeitbare Metadaten einbetten"
+
+msgid "Lets you reopen and edit signatures and text in Quick Sign (turn off before sending to others)"
+msgstr "Ermöglicht das erneute Öffnen und Bearbeiten von Unterschriften und Text in Quick Sign (vor dem Weitergeben deaktivieren)"
+
+msgid "Choose Destination Folder"
+msgstr "Zielordner auswählen"
+
+msgid "Keep Editable by Default"
+msgstr "Standardmäßig bearbeitbar behalten"
+
+msgid "Replace existing file?"
+msgstr "Vorhandene Datei ersetzen?"
+
+msgid "“{name}” already exists in this folder. Do you want to replace it?"
+msgstr "„{name}“ existiert bereits in diesem Ordner. Möchten Sie die Datei ersetzen?"
+
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgid "Save…"
+msgstr "Speichern…"
+
+msgid "Save PDF options (Ctrl+S)"
+msgstr "PDF-Speicheroptionen (Strg+S)"
+
+msgid "Save Final Copy…"
+msgstr "Endgültige Kopie speichern…"
+
+msgid "Clean PDF without metadata, ready to share"
+msgstr "Sauberes PDF ohne Metadaten, bereit zum Teilen"
+
+msgid "Save Editable Copy…"
+msgstr "Bearbeitbare Kopie speichern…"
+
+msgid "Includes metadata to edit later in Quick Sign"
+msgstr "Enthält Metadaten zum späteren Bearbeiten in Quick Sign"
+
+msgid "Save changes directly to the opened file"
+msgstr "Änderungen direkt in der geöffneten Datei speichern"
+
+msgid "Save Final Copy"
+msgstr "Endgültige Kopie speichern"
+
+msgid "Save Editable Copy"
+msgstr "Bearbeitbare Kopie speichern"
+
+msgid "Changes will be saved directly to “{name}” (keeping editable Quick Sign metadata)."
+msgstr "Änderungen werden direkt in „{name}“ gespeichert (Quick-Sign-Metadaten bleiben erhalten)."
+
+msgid "Changes will be saved directly to “{name}” (without metadata)."
+msgstr "Änderungen werden direkt in „{name}“ gespeichert (ohne Metadaten)."

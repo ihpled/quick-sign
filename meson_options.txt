@@ -1,0 +1,1 @@
+option('python_bin', type: 'string', value: '', description: 'Path to Python interpreter (e.g. project .venv/bin/python)')

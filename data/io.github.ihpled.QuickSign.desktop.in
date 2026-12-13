@@ -1,0 +1,20 @@
+[Desktop Entry]
+Name=Quick Sign
+Comment=Quickly sign PDFs and fill forms
+Comment[it]=Apponi rapidamente firme e compila moduli PDF
+Comment[de]=PDFs schnell unterschreiben und Formulare ausfüllen
+Comment[fr]=Signez rapidement des PDF et remplissez des formulaires
+Comment[es]=Firma PDF rápidamente y rellena formularios
+Exec=@EXEC@ %U
+Icon=io.github.ihpled.QuickSign
+Terminal=false
+Type=Application
+Categories=Office;Utility;GTK;
+MimeType=application/pdf;
+Keywords=PDF;sign;signature;form;document;
+Keywords[it]=PDF;firma;firme;modulo;documento;
+Keywords[de]=PDF;Unterschrift;Signatur;Formular;Dokument;
+Keywords[fr]=PDF;signature;signer;formulaire;document;
+Keywords[es]=PDF;firma;firmar;formulario;documento;
+StartupNotify=true
+StartupWMClass=io.github.ihpled.QuickSign

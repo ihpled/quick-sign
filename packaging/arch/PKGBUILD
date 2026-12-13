@@ -1,0 +1,52 @@
+# Maintainer: Mauro <10436903+ihpled@users.noreply.github.com>
+pkgname=quick-sign
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Fast GNOME app to sign PDFs and fill forms"
+arch=('any')
+url="https://github.com/ihpled/quick-sign"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'python-gobject'
+  'python-cairo'
+  'python-pillow'
+  'python-pypdf'
+  'python-pdfminer'
+  'gtk4'
+  'libadwaita'
+  'poppler-glib'
+  'hicolor-icon-theme'
+)
+makedepends=(
+  'git'
+  'meson'
+  'ninja'
+  'gettext'
+)
+checkdepends=(
+  'desktop-file-utils'
+  'appstream'
+  'python-pytest'
+)
+source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  meson setup "${pkgname}/_build" "${pkgname}" \
+    --prefix=/usr \
+    --buildtype=release \
+    -Dpython_bin=/usr/bin/python3
+  meson compile -C "${pkgname}/_build"
+}
+
+check() {
+  meson test -C "${pkgname}/_build" --print-errorlogs
+  PYTHONPATH="${pkgname}/src" pytest -q "${pkgname}/tests"
+}
+
+package() {
+  meson install -C "${pkgname}/_build" --destdir="${pkgdir}" --no-rebuild
+  install -Dm644 "${pkgname}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 "${pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

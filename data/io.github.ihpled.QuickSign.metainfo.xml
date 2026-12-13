@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ihpled.QuickSign</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Quick Sign</name>
+  <summary>Quickly sign PDFs and fill forms</summary>
+  <summary xml:lang="it">Apponi rapidamente firme e compila moduli PDF</summary>
+  <summary xml:lang="de">PDFs schnell unterschreiben und Formulare ausfüllen</summary>
+  <summary xml:lang="fr">Signez rapidement des PDF et remplissez des formulaires</summary>
+  <summary xml:lang="es">Firma PDF rápidamente y rellena formularios</summary>
+
+  <description>
+    <p>
+      Quick Sign is a fast, native GNOME application for placing image signatures on PDF
+      documents and filling manual forms with automatic font matching and smart snapping
+      to underlines, vector rules, and table cells.
+    </p>
+    <p xml:lang="it">
+      Quick Sign è un'app nativa GNOME rapida e intuitiva per apporre firme da immagine
+      su documenti PDF e compilare moduli con rilevamento automatico di font, sottolineature,
+      linee vettoriali e celle di tabella.
+    </p>
+    <ul>
+      <li>Local signature library with automatic white-background cleanup, autocrop, ink tint, and baseline offset</li>
+      <li>Smart text, date, and checkmark insertion aligned to underlines and table cells</li>
+      <li>Non-destructive WYSIWYG PDF export with optional reversible Quick Sign metadata</li>
+      <li>Full support for English, Italian, German, French, and Spanish</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.ihpled.QuickSign.desktop</launchable>
+
+  <developer id="io.github.ihpled">
+    <name>Mauro</name>
+  </developer>
+
+  <url type="homepage">https://github.com/ihpled/quick-sign</url>
+  <url type="bugtracker">https://github.com/ihpled/quick-sign/issues</url>
+  <url type="vcs-browser">https://github.com/ihpled/quick-sign</url>
+
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </recommends>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2026-12-12">
+      <description>
+        <p>Initial release with signature library, background cleanup, smart form filling, table cell snapping, editable PDF metadata, and 5 languages.</p>
+      </description>
+    </release>
+  </releases>
+</component>

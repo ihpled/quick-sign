@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quick-sign"
+version = "0.1.0"
+description = "App nativa GNOME per apporre rapidamente firme e compilare moduli PDF"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf>=5.0",
+    "pdfminer.six>=20240706",
+]
+
+[project.urls]
+Homepage = "https://github.com/ihpled/quick-sign"
+Repository = "https://github.com/ihpled/quick-sign"
+Issues = "https://github.com/ihpled/quick-sign/issues"
+
+[project.scripts]
+quick-sign = "quick_sign.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

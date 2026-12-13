@@ -1,0 +1,8 @@
+src/quick_sign/canvas.py
+src/quick_sign/pdf_document.py
+src/quick_sign/pdf_exporter.py
+src/quick_sign/signature_store.py
+src/quick_sign/window.py
+src/quick_sign/dialogs/signature_import.py
+src/quick_sign/dialogs/signature_settings.py
+src/quick_sign/dialogs/text_popover.py

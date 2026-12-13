@@ -1,0 +1,531 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the quick-sign package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: quick-sign 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 21:00+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/quick_sign/canvas.py:1033
+msgid "snapped"
+msgstr ""
+
+#: src/quick_sign/pdf_document.py:23
+#, python-brace-format
+msgid "PDF file not found: {path}"
+msgstr ""
+
+#: src/quick_sign/pdf_document.py:28
+#, python-brace-format
+msgid "Could not open PDF: {path}"
+msgstr ""
+
+#: src/quick_sign/pdf_exporter.py:101
+msgid "signed"
+msgstr ""
+
+#: src/quick_sign/signature_store.py:51 src/quick_sign/signature_store.py:124
+#: src/quick_sign/dialogs/signature_import.py:249
+msgid "Signature"
+msgstr ""
+
+#: src/quick_sign/window.py:116
+msgid "Signature Library"
+msgstr ""
+
+#: src/quick_sign/window.py:120
+msgid "Add signature from image…"
+msgstr ""
+
+#: src/quick_sign/window.py:139
+msgid "No saved signatures"
+msgstr ""
+
+#: src/quick_sign/window.py:144
+msgid ""
+"Import a PNG, JPG, or SVG image of your signature: you can remove the white "
+"background in one click."
+msgstr ""
+
+#: src/quick_sign/window.py:151
+msgid "Add Signature…"
+msgstr ""
+
+#: src/quick_sign/window.py:173
+msgid ""
+"Click or drag a signature onto the PDF.\n"
+"Hold Alt to place without snapping."
+msgstr ""
+
+#: src/quick_sign/window.py:198
+msgid "Show/hide signature library (F9)"
+msgstr ""
+
+#: src/quick_sign/window.py:209
+msgid "Open PDF (Ctrl+O)"
+msgstr ""
+
+#: src/quick_sign/window.py:223
+msgid "Select and move (Esc)"
+msgstr ""
+
+#: src/quick_sign/window.py:229
+msgid "Insert text with automatic font and alignment"
+msgstr ""
+
+#: src/quick_sign/window.py:235
+msgid "Insert today's date"
+msgstr ""
+
+#: src/quick_sign/window.py:240
+msgid "Insert checkmark (✓ / ✗)"
+msgstr ""
+
+#: src/quick_sign/window.py:253
+msgid "Overwrite Original PDF"
+msgstr ""
+
+#: src/quick_sign/window.py:254
+msgid "Switch Checkmark Symbol (✓ / ✗)"
+msgstr ""
+
+#: src/quick_sign/window.py:258
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/quick_sign/window.py:259
+msgid "About Quick Sign"
+msgstr ""
+
+#: src/quick_sign/window.py:265
+msgid "Main Menu"
+msgstr ""
+
+#: src/quick_sign/window.py:268
+msgid "Save Copy…"
+msgstr ""
+
+#: src/quick_sign/window.py:270
+msgid "Save a signed copy of the PDF (Ctrl+S)"
+msgstr ""
+
+#: src/quick_sign/window.py:277
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: src/quick_sign/window.py:282
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr ""
+
+#: src/quick_sign/window.py:295
+msgid "Sign a PDF in seconds"
+msgstr ""
+
+#: src/quick_sign/window.py:298
+msgid ""
+"Drag a PDF file here or open one from your computer.\n"
+"You can add signatures, auto-aligned text, dates, and checkmarks."
+msgstr ""
+
+#: src/quick_sign/window.py:302
+msgid "Open PDF…"
+msgstr ""
+
+#: src/quick_sign/window.py:347
+msgid "Previous page (Page Up)"
+msgstr ""
+
+#: src/quick_sign/window.py:357
+msgid "Next page (Page Down)"
+msgstr ""
+
+#: src/quick_sign/window.py:373
+msgid "Zoom out (Ctrl+-)"
+msgstr ""
+
+#: src/quick_sign/window.py:379
+msgid "Fit to width (Ctrl+0)"
+msgstr ""
+
+#: src/quick_sign/window.py:385
+msgid "Zoom in (Ctrl++)"
+msgstr ""
+
+#: src/quick_sign/window.py:409
+msgid "Unsupported format: drop a PDF or a signature image."
+msgstr ""
+
+#: src/quick_sign/window.py:458
+msgid "Default signature"
+msgstr ""
+
+#: src/quick_sign/window.py:465
+msgid "Signature actions"
+msgstr ""
+
+#: src/quick_sign/window.py:492
+msgid "Set as Default"
+msgstr ""
+
+#: src/quick_sign/window.py:493
+msgid "Signature Settings…"
+msgstr ""
+
+#: src/quick_sign/window.py:494 src/quick_sign/window.py:589
+msgid "Delete"
+msgstr ""
+
+#: src/quick_sign/window.py:512
+#, python-brace-format
+msgid "Click or drag “{name}” onto the PDF"
+msgstr ""
+
+#: src/quick_sign/window.py:548
+msgid "Open a PDF first to place this signature."
+msgstr ""
+
+#: src/quick_sign/window.py:578
+msgid "Signature settings updated."
+msgstr ""
+
+#: src/quick_sign/window.py:585
+#, python-brace-format
+msgid "Delete “{name}”?"
+msgstr ""
+
+#: src/quick_sign/window.py:586
+msgid "The signature will be removed from the local library."
+msgstr ""
+
+#: src/quick_sign/window.py:588 src/quick_sign/window.py:858
+#: src/quick_sign/dialogs/signature_import.py:91
+#: src/quick_sign/dialogs/signature_settings.py:115
+msgid "Cancel"
+msgstr ""
+
+#: src/quick_sign/window.py:609
+#, python-brace-format
+msgid "Could not open PDF: {error}"
+msgstr ""
+
+#: src/quick_sign/window.py:655
+msgid "Analyzing page layout…"
+msgstr ""
+
+#: src/quick_sign/window.py:771 src/quick_sign/window.py:909
+msgid "Open PDF"
+msgstr ""
+
+#: src/quick_sign/window.py:773
+msgid "PDF Documents"
+msgstr ""
+
+#: src/quick_sign/window.py:791
+msgid "Select Signature Image"
+msgstr ""
+
+#: src/quick_sign/window.py:793
+msgid "Images (PNG, JPEG, WebP, SVG)"
+msgstr ""
+
+#: src/quick_sign/window.py:814
+#, python-brace-format
+msgid "Could not load image: {error}"
+msgstr ""
+
+#: src/quick_sign/window.py:821
+#, python-brace-format
+msgid "Signature “{name}” saved to library."
+msgstr ""
+
+#: src/quick_sign/window.py:833
+msgid "Save Signed Copy"
+msgstr ""
+
+#: src/quick_sign/window.py:855
+msgid "Overwrite original PDF?"
+msgstr ""
+
+#: src/quick_sign/window.py:856
+#, python-brace-format
+msgid "Changes will be saved directly to “{name}”."
+msgstr ""
+
+#: src/quick_sign/window.py:859
+msgid "Overwrite"
+msgstr ""
+
+#: src/quick_sign/window.py:874
+#, python-brace-format
+msgid "Error while saving: {error}"
+msgstr ""
+
+#: src/quick_sign/window.py:878
+#, python-brace-format
+msgid "Saved: {name}"
+msgstr ""
+
+#: src/quick_sign/window.py:879
+msgid "Open Folder"
+msgstr ""
+
+#: src/quick_sign/window.py:903
+#, python-brace-format
+msgid "Checkmark symbol set to {symbol}"
+msgstr ""
+
+#: src/quick_sign/window.py:908
+msgid "Document"
+msgstr ""
+
+#: src/quick_sign/window.py:910
+msgid "Save signed copy"
+msgstr ""
+
+#: src/quick_sign/window.py:911
+msgid "Overwrite original PDF"
+msgstr ""
+
+#: src/quick_sign/window.py:912
+msgid "Show/hide signature library"
+msgstr ""
+
+#: src/quick_sign/window.py:915
+msgid "Editing & Placement"
+msgstr ""
+
+#: src/quick_sign/window.py:916
+msgid "Undo"
+msgstr ""
+
+#: src/quick_sign/window.py:917
+msgid "Redo"
+msgstr ""
+
+#: src/quick_sign/window.py:918
+msgid "Delete selected item"
+msgstr ""
+
+#: src/quick_sign/window.py:919
+msgid "Return to Select tool"
+msgstr ""
+
+#: src/quick_sign/window.py:920
+msgid "Disable magnetic snapping (while clicking/dragging)"
+msgstr ""
+
+#: src/quick_sign/window.py:923
+msgid "Navigation & Zoom"
+msgstr ""
+
+#: src/quick_sign/window.py:924
+msgid "Previous page"
+msgstr ""
+
+#: src/quick_sign/window.py:925
+msgid "Next page"
+msgstr ""
+
+#: src/quick_sign/window.py:926
+msgid "Zoom in"
+msgstr ""
+
+#: src/quick_sign/window.py:927
+msgid "Zoom out"
+msgstr ""
+
+#: src/quick_sign/window.py:928
+msgid "Fit to width"
+msgstr ""
+
+#: src/quick_sign/window.py:938
+msgid "Fast PDF signing and smart form filling for GNOME."
+msgstr ""
+
+#: src/quick_sign/window.py:985
+msgid ""
+"Click on the document to place the signature (Shift for multiple · Alt for "
+"free placement)"
+msgstr ""
+
+#: src/quick_sign/window.py:991
+msgid "Existing text: drag to move · double-click to edit · Delete to remove"
+msgstr ""
+
+#: src/quick_sign/window.py:995
+msgid ""
+"Click on a line or blank space to type · Alt disables automatic snapping"
+msgstr ""
+
+#: src/quick_sign/window.py:1000
+msgid "Click on the document to insert today's date · Alt disables snapping"
+msgstr ""
+
+#: src/quick_sign/window.py:1005
+#, python-brace-format
+msgid "Click on a checkbox to place “{symbol}”"
+msgstr ""
+
+#: src/quick_sign/window.py:1015
+#, python-brace-format
+msgid "{count} item placed"
+msgid_plural "{count} items placed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/quick_sign/window.py:1020
+msgid "Scanned page"
+msgstr ""
+
+#: src/quick_sign/window.py:1023
+#, python-brace-format
+msgid "Detected text: {font} {size:g} pt"
+msgstr ""
+
+#: src/quick_sign/window.py:1031
+#, python-brace-format
+msgid "{count} fillable field"
+msgid_plural "{count} fillable fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/quick_sign/window.py:1034
+msgid "Ready"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:61
+msgid "Import Signature"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:95
+msgid "Save Signature"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:126
+#: src/quick_sign/dialogs/signature_settings.py:147
+msgid "Signature Name"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:128
+msgid "My Signature"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:134
+msgid "Automatic Cleanup"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:137
+msgid "Remove Light Background"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:138
+msgid "Makes white paper from scans or photos transparent"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:146
+msgid "Background Sensitivity"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:147
+msgid "Lower for shaded photos, higher for faint strokes"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:161
+msgid "Auto-Crop Margins"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:162
+msgid "Trims empty space around the signature"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:169
+msgid "Ink Color"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:170
+msgid "Original"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:170
+#: src/quick_sign/dialogs/text_popover.py:21
+msgid "Black"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:170
+#: src/quick_sign/dialogs/text_popover.py:22
+msgid "Ink Blue"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:179
+#: src/quick_sign/dialogs/signature_settings.py:155
+msgid "Baseline Offset"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_import.py:180
+#: src/quick_sign/dialogs/signature_settings.py:156
+msgid "Align the dashed line with where your signature rests"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_settings.py:92
+msgid "Signature Settings"
+msgstr ""
+
+#: src/quick_sign/dialogs/signature_settings.py:119
+msgid "Save"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:23
+msgid "Dark Gray"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:24
+msgid "Red"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:74
+msgid "Type text…"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:98
+msgid "Font"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:112
+msgid "Font Size (pt)"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:120
+msgid "B"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:121
+msgid "Bold"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:126
+msgid "I"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:127
+msgid "Italic"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:137
+msgid "Text Color"
+msgstr ""
+
+#: src/quick_sign/dialogs/text_popover.py:144
+msgid "Delete Text"
+msgstr ""

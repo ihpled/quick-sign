@@ -1,0 +1,10 @@
+#!@PYTHON@
+import os
+import sys
+
+os.environ.setdefault("QUICK_SIGN_LOCALEDIR", "@LOCALEDIR@")
+sys.path.insert(0, "@PKGDATADIR@")
+from quick_sign.main import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
