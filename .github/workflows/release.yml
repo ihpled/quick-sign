@@ -126,7 +126,7 @@ jobs:
       - name: Install Flatpak builder and add Flathub remote
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder elfutils gnupg
+          sudo apt-get install -y flatpak flatpak-builder elfutils gnupg ostree
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
       - name: Build Flatpak bundle and GPG-signed OSTree repository
@@ -154,6 +154,10 @@ jobs:
             "${GPG_ARGS[@]}" \
             "build/flatpak-build" \
             "packaging/flatpak/io.github.ihpled.QuickSign.yml"
+
+          # Drop heavy .Debug symbols (~35 MB) before publishing OSTree repo to GitHub Pages
+          ostree refs --repo="build/flatpak-repo" --delete "runtime/io.github.ihpled.QuickSign.Debug/x86_64/stable" || true
+          ostree prune --repo="build/flatpak-repo" --refs-only
 
           flatpak build-update-repo \
             --title="Quick Sign" \
