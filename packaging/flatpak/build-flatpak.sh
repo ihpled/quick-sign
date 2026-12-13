@@ -28,6 +28,7 @@ echo "==> Building Flatpak from $MANIFEST..."
   --force-clean \
   --user \
   --install-deps-from=flathub \
+  --default-branch=stable \
   --repo="$OSTREE_REPO" \
   "$BUILD_DIR" \
   "$MANIFEST"
@@ -36,7 +37,8 @@ echo "==> Exporting single-file bundle to $BUNDLE_OUT..."
 flatpak build-bundle \
   "$OSTREE_REPO" \
   "$BUNDLE_OUT" \
-  io.github.ihpled.QuickSign
+  io.github.ihpled.QuickSign \
+  stable
 
 echo "==> Done! Install locally with:"
 echo "    flatpak install --user --reinstall $BUNDLE_OUT"

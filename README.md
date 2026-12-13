@@ -10,6 +10,55 @@ A fast, native GNOME (GTK 4 + libadwaita) application for placing image signatur
   </picture>
 </p>
 
+## Installation
+
+### Linux — Flatpak (Recommended, Automatic Updates)
+
+Quick Sign is distributed via its own GPG-signed Flatpak repository hosted on GitHub Pages. Install in one command and receive future updates automatically through `flatpak update` or GNOME Software:
+
+```bash
+flatpak install --user https://ihpled.github.io/quick-sign/flatpak/io.github.ihpled.QuickSign.flatpakref
+```
+
+Or add the remote explicitly first:
+
+```bash
+flatpak remote-add --user --if-not-exists quick-sign https://ihpled.github.io/quick-sign/flatpak/quick-sign.flatpakrepo
+flatpak install --user quick-sign io.github.ihpled.QuickSign
+```
+
+*(You can also download the standalone `QuickSign.flatpak` bundle from [GitHub Releases](https://github.com/ihpled/quick-sign/releases/latest) or visit the [Quick Sign Download Page](https://ihpled.github.io/quick-sign/).)*
+
+### Linux — Native Distribution Packages
+
+Download the package for your distribution from [GitHub Releases](https://github.com/ihpled/quick-sign/releases/latest):
+
+- **Ubuntu 24.04+ / Debian:**
+  ```bash
+  sudo apt install ./quick-sign_*_all.deb
+  ```
+- **Fedora:**
+  ```bash
+  sudo dnf install ./quick-sign-*.fc*.noarch.rpm
+  ```
+- **openSUSE (Tumbleweed / Leap):**
+  ```bash
+  sudo zypper install ./quick-sign-*.opensuse.noarch.rpm
+  ```
+- **Arch Linux / Manjaro / EndeavourOS:**
+  ```bash
+  sudo pacman -U ./quick-sign-*-any.pkg.tar.zst
+  ```
+
+### Windows (x64)
+
+- **Installer (recommended, no admin rights required):** download `QuickSign-Setup-x64.exe` from [GitHub Releases](https://github.com/ihpled/quick-sign/releases/latest).
+- **Portable ZIP:** download `QuickSign-windows-x64.zip`, extract it, and run `QuickSign.exe`.
+- **WinGet:** manifest submitted ([microsoft/winget-pkgs#505289](https://github.com/microsoft/winget-pkgs/pull/505289)); once merged, install with:
+  ```powershell
+  winget install ihpled.QuickSign
+  ```
+
 ## Key Features
 
 - **Local signature library** (`~/.local/share/quick-sign/signatures/` on Linux, `%APPDATA%\quick-sign\signatures\` on Windows) with previews that stay legible in dark mode, a default signature, remembered last placement width, and an adjustable **baseline offset** per signature.

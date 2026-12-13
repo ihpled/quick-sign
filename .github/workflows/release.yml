@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_flatpak_repo:
+        description: "Publish GPG-signed Flatpak repository to GitHub Pages (gh-pages)"
+        type: boolean
+        default: false
   push:
     tags:
       - "v*"
@@ -121,11 +126,71 @@ jobs:
       - name: Install Flatpak builder and add Flathub remote
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder elfutils
+          sudo apt-get install -y flatpak flatpak-builder elfutils gnupg
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-      - name: Build Flatpak bundle
-        run: bash packaging/flatpak/build-flatpak.sh
+      - name: Build Flatpak bundle and GPG-signed OSTree repository
+        env:
+          FLATPAK_GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+          FLATPAK_GPG_KEY_ID: ${{ secrets.FLATPAK_GPG_KEY_ID }}
+        run: |
+          mkdir -p dist build
+          GPG_ARGS=()
+          if [[ -n "${FLATPAK_GPG_PRIVATE_KEY}" && -n "${FLATPAK_GPG_KEY_ID}" ]]; then
+            TMPGPG="$(mktemp -d)"
+            chmod 700 "$TMPGPG"
+            trap 'rm -rf "$TMPGPG"' EXIT
+            export GNUPGHOME="$TMPGPG"
+            printf '%s\n' "$FLATPAK_GPG_PRIVATE_KEY" | gpg --batch --import
+            GPG_ARGS=(--gpg-sign="$FLATPAK_GPG_KEY_ID" --gpg-homedir="$TMPGPG")
+          fi
+
+          flatpak-builder \
+            --force-clean \
+            --user \
+            --install-deps-from=flathub \
+            --default-branch=stable \
+            --repo="build/flatpak-repo" \
+            "${GPG_ARGS[@]}" \
+            "build/flatpak-build" \
+            "packaging/flatpak/io.github.ihpled.QuickSign.yml"
+
+          flatpak build-update-repo \
+            --title="Quick Sign" \
+            --generate-static-deltas \
+            "${GPG_ARGS[@]}" \
+            "build/flatpak-repo"
+
+          flatpak build-bundle \
+            "build/flatpak-repo" \
+            "dist/QuickSign.flatpak" \
+            io.github.ihpled.QuickSign \
+            stable
+
+      - name: Publish Flatpak repository to GitHub Pages (gh-pages)
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_flatpak_repo == true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SITE_DIR="$(mktemp -d)"
+          mkdir -p "$SITE_DIR/flatpak" "$SITE_DIR/assets"
+          cp -a build/flatpak-repo "$SITE_DIR/flatpak/repo"
+          cp packaging/flatpak/quick-sign.flatpakrepo "$SITE_DIR/flatpak/"
+          cp packaging/flatpak/io.github.ihpled.QuickSign.flatpakref "$SITE_DIR/flatpak/"
+          cp packaging/flatpak/quick-sign-flatpak.gpg "$SITE_DIR/flatpak/"
+          cp packaging/flatpak/pages-index.html "$SITE_DIR/index.html"
+          cp data/icons/hicolor/scalable/apps/io.github.ihpled.QuickSign.svg "$SITE_DIR/assets/"
+          cp data/screenshots/main-light.png data/screenshots/main-dark.png "$SITE_DIR/assets/"
+          touch "$SITE_DIR/.nojekyll"
+
+          cd "$SITE_DIR"
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Flatpak repository (${GITHUB_REF_NAME})"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin gh-pages
 
       - name: Upload Flatpak bundle
         uses: actions/upload-artifact@v7
