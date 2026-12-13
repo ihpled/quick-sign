@@ -157,7 +157,6 @@ jobs:
 
           flatpak build-update-repo \
             --title="Quick Sign" \
-            --generate-static-deltas \
             "${GPG_ARGS[@]}" \
             "build/flatpak-repo"
 
@@ -175,6 +174,8 @@ jobs:
           SITE_DIR="$(mktemp -d)"
           mkdir -p "$SITE_DIR/flatpak" "$SITE_DIR/assets"
           cp -a build/flatpak-repo "$SITE_DIR/flatpak/repo"
+          rm -rf "$SITE_DIR/flatpak/repo/.lock" "$SITE_DIR/flatpak/repo/tmp"
+          chmod -R a+rX "$SITE_DIR"
           cp packaging/flatpak/quick-sign.flatpakrepo "$SITE_DIR/flatpak/"
           cp packaging/flatpak/io.github.ihpled.QuickSign.flatpakref "$SITE_DIR/flatpak/"
           cp packaging/flatpak/quick-sign-flatpak.gpg "$SITE_DIR/flatpak/"
