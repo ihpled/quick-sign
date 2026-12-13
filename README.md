@@ -98,7 +98,7 @@ Generates all Linux packages (Fedora `.rpm`, openSUSE `.rpm`, `.deb`, `.pkg.tar.
 
 ### Option A: Automated via GitHub Actions
 
-Trigger the **Build Windows Bundle** workflow (`.github/workflows/build-windows.yml`) manually or by pushing a `v*` tag. It builds and uploads both `QuickSign-windows-x64.zip` (portable) and `QuickSign-Setup-x64.exe` (per-user installer, no admin privileges required).
+Trigger the **Release** workflow (`.github/workflows/release.yml`) manually or by pushing a `v*` tag. It builds and uploads all Linux packages (`.deb`, Fedora/openSUSE `.rpm`, Arch `.pkg.tar.zst`, `.flatpak`), both Windows x64 bundles (`QuickSign-windows-x64.zip` portable and `QuickSign-Setup-x64.exe` per-user installer), and `SHA256SUMS`, publishing them automatically as a GitHub Release on `v*` tags.
 
 ### Option B: Local Build on Windows (MSYS2 UCRT64)
 

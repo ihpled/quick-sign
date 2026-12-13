@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test-linux:
+    name: Tests & Meson validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            meson \
+            ninja-build \
+            gettext \
+            desktop-file-utils \
+            appstream \
+            python3-pip \
+            python3-gi \
+            python3-gi-cairo \
+            python3-cairo \
+            python3-pil \
+            python3-pytest \
+            gir1.2-gtk-4.0 \
+            gir1.2-adw-1 \
+            gir1.2-poppler-0.18 \
+            gir1.2-pango-1.0 \
+            fonts-dejavu-core \
+            fonts-liberation
+
+      - name: Install Python PDF dependencies
+        run: |
+          python3 -m pip install --break-system-packages "pypdf>=5.0" "pdfminer.six>=20240706"
+
+      - name: Compile gettext catalogs
+        run: |
+          for po_file in po/*.po; do
+            lang="$(basename "$po_file" .po)"
+            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+          done
+
+      - name: Run unit tests
+        env:
+          QUICK_SIGN_LOCALEDIR: ${{ github.workspace }}/builddir/locale
+        run: |
+          pytest -v
+
+      - name: Build and validate with Meson
+        run: |
+          meson setup builddir --wipe --prefix=/usr -Dpython_bin=/usr/bin/python3
+          meson compile -C builddir
+          meson test -C builddir --print-errorlogs

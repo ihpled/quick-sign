@@ -1,0 +1,257 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb-arch:
+    name: Linux DEB & Arch packages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            meson \
+            ninja-build \
+            gettext \
+            desktop-file-utils \
+            appstream \
+            dpkg-dev \
+            zstd \
+            python3-pip \
+            python3-gi \
+            python3-gi-cairo \
+            python3-cairo \
+            python3-pil \
+            python3-pytest \
+            gir1.2-gtk-4.0 \
+            gir1.2-adw-1 \
+            gir1.2-poppler-0.18 \
+            gir1.2-pango-1.0 \
+            fonts-dejavu-core \
+            fonts-liberation
+
+      - name: Install Python PDF dependencies
+        run: |
+          python3 -m pip install --break-system-packages "pypdf>=5.0" "pdfminer.six>=20240706"
+
+      - name: Compile gettext catalogs and run unit tests
+        run: |
+          for po_file in po/*.po; do
+            lang="$(basename "$po_file" .po)"
+            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+          done
+          QUICK_SIGN_LOCALEDIR="$PWD/builddir/locale" pytest -v
+
+      - name: Build Debian/Ubuntu (.deb) package
+        run: bash packaging/deb/build-deb.sh
+
+      - name: Build Arch Linux (.pkg.tar.zst) package
+        run: bash packaging/arch/build-arch.sh
+
+      - name: Upload DEB and Arch packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb-arch
+          path: |
+            dist/*.deb
+            dist/*.pkg.tar.zst
+          if-no-files-found: error
+
+  build-rpm:
+    name: Linux Fedora & openSUSE RPMs
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+
+    steps:
+      - name: Install RPM build dependencies
+        run: |
+          dnf install -y \
+            git-core \
+            rpm-build \
+            meson \
+            ninja-build \
+            gettext \
+            desktop-file-utils \
+            appstream \
+            python3
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Mark workspace as safe for git archive
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Build Fedora RPM and SRPM
+        run: bash packaging/rpm/build-rpm.sh
+
+      - name: Build openSUSE RPM
+        run: bash packaging/rpm/build-rpm.sh --opensuse
+
+      - name: Upload RPM packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-rpm
+          path: dist/*.rpm
+          if-no-files-found: error
+
+  build-flatpak:
+    name: Linux Flatpak bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Flatpak builder and add Flathub remote
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Build Flatpak bundle
+        run: bash packaging/flatpak/build-flatpak.sh
+
+      - name: Upload Flatpak bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-flatpak
+          path: dist/QuickSign.flatpak
+          if-no-files-found: error
+
+  build-windows:
+    name: Windows x64 ZIP & Installer
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+          } else {
+            Write-Host "Found Inno Setup at $iscc"
+          }
+
+      - name: Set up MSYS2 (UCRT64) with GTK 4, libadwaita, Poppler, PyGObject
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-python-pillow
+            mingw-w64-ucrt-x86_64-python-cryptography
+            mingw-w64-ucrt-x86_64-python-charset-normalizer
+            mingw-w64-ucrt-x86_64-python-pytest
+            mingw-w64-ucrt-x86_64-pyinstaller
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-poppler
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-hicolor-icon-theme
+            mingw-w64-ucrt-x86_64-gettext
+            mingw-w64-ucrt-x86_64-binutils
+
+      - name: Install pure-Python PDF dependencies
+        shell: msys2 {0}
+        run: |
+          pip install --break-system-packages "pypdf>=5.0" "pdfminer.six>=20240706"
+
+      - name: Compile gettext catalogs and run unit tests on Windows
+        shell: msys2 {0}
+        run: |
+          for po_file in po/*.po; do
+            lang="$(basename "$po_file" .po)"
+            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+          done
+          QUICK_SIGN_LOCALEDIR="$(cygpath -m "$PWD/builddir/locale")" pytest -v tests
+
+      - name: Build portable ZIP and Inno Setup installer
+        shell: msys2 {0}
+        run: |
+          bash packaging/windows/build-windows.sh
+          test -f dist/QuickSign-windows-x64.zip
+          test -f dist/QuickSign-Setup-x64.exe
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/QuickSign-windows-x64.zip
+            dist/QuickSign-Setup-x64.exe
+          if-no-files-found: error
+
+  publish-release:
+    name: Collect checksums & publish GitHub Release
+    runs-on: ubuntu-latest
+    needs:
+      - build-deb-arch
+      - build-rpm
+      - build-flatpak
+      - build-windows
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd release-assets
+          sha256sum -- * > SHA256SUMS
+          ls -lh
+          cat SHA256SUMS
+
+      - name: Upload combined release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quick-sign-release-bundle
+          path: release-assets/*
+
+      - name: Publish GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "Quick Sign ${TAG}" \
+              --generate-notes
+          fi
