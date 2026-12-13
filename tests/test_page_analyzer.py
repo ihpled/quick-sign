@@ -12,7 +12,7 @@ def _create_form_pdf(path: Path) -> None:
     cr = cairo.Context(surface)
 
     # Large title (24pt) with decorative divider line -> neither should be picked as fillable body/field
-    cr.select_font_face("Liberation Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.select_font_face("Arial", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     cr.set_font_size(24)
     cr.move_to(50, 70)
     cr.show_text("MODULO DI RICHIESTA")
@@ -21,8 +21,8 @@ def _create_form_pdf(path: Path) -> None:
     cr.line_to(520, 82)
     cr.stroke()
 
-    # Body text & underscore fields (11pt Liberation Serif)
-    cr.select_font_face("Liberation Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    # Body text & underscore fields (11pt Times New Roman — resolves to Liberation Serif via FontResolver on Linux & Windows)
+    cr.select_font_face("Times New Roman", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     cr.set_font_size(11)
     cr.move_to(50, 140)
     cr.show_text("Il sottoscritto ___________________ nato a _______________")

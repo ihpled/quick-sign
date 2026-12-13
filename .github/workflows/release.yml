@@ -50,10 +50,10 @@ jobs:
         run: |
           for po_file in po/*.po; do
             lang="$(basename "$po_file" .po)"
-            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
-            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+            mkdir -p "build/test-locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "build/test-locale/$lang/LC_MESSAGES/quick-sign.mo"
           done
-          QUICK_SIGN_LOCALEDIR="$PWD/builddir/locale" pytest -v
+          QUICK_SIGN_LOCALEDIR="$PWD/build/test-locale" pytest -v
 
       - name: Build Debian/Ubuntu (.deb) package
         run: bash packaging/deb/build-deb.sh
@@ -121,7 +121,7 @@ jobs:
       - name: Install Flatpak builder and add Flathub remote
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder
+          sudo apt-get install -y flatpak flatpak-builder elfutils
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
       - name: Build Flatpak bundle
@@ -189,10 +189,10 @@ jobs:
         run: |
           for po_file in po/*.po; do
             lang="$(basename "$po_file" .po)"
-            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
-            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+            mkdir -p "build/test-locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "build/test-locale/$lang/LC_MESSAGES/quick-sign.mo"
           done
-          QUICK_SIGN_LOCALEDIR="$(cygpath -m "$PWD/builddir/locale")" pytest -v tests
+          QUICK_SIGN_LOCALEDIR="$(cygpath -m "$PWD/build/test-locale")" pytest -v tests
 
       - name: Build portable ZIP and Inno Setup installer
         shell: msys2 {0}

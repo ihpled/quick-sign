@@ -9,7 +9,7 @@ import cairo
 import gi
 
 gi.require_version("Poppler", "0.18")
-from gi.repository import Gio, Poppler  # noqa: E402
+from gi.repository import GLib, Poppler  # noqa: E402
 
 from .i18n import _
 
@@ -22,8 +22,9 @@ class PdfDocument:
         if not self.path.exists():
             raise FileNotFoundError(_("PDF file not found: {path}").format(path=self.path))
 
-        uri = Gio.File.new_for_path(str(self.path)).get_uri()
-        self._doc = Poppler.Document.new_from_file(uri, None)
+        # Load from bytes so Poppler never holds an OS file lock (allows in-place saves on Windows)
+        self._bytes = GLib.Bytes.new(self.path.read_bytes())
+        self._doc = Poppler.Document.new_from_bytes(self._bytes, None)
         if self._doc is None:
             raise ValueError(_("Could not open PDF: {path}").format(path=self.path))
 

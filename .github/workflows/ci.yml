@@ -45,18 +45,19 @@ jobs:
         run: |
           for po_file in po/*.po; do
             lang="$(basename "$po_file" .po)"
-            mkdir -p "builddir/locale/$lang/LC_MESSAGES"
-            msgfmt "$po_file" -o "builddir/locale/$lang/LC_MESSAGES/quick-sign.mo"
+            mkdir -p "build/test-locale/$lang/LC_MESSAGES"
+            msgfmt "$po_file" -o "build/test-locale/$lang/LC_MESSAGES/quick-sign.mo"
           done
 
       - name: Run unit tests
         env:
-          QUICK_SIGN_LOCALEDIR: ${{ github.workspace }}/builddir/locale
+          QUICK_SIGN_LOCALEDIR: ${{ github.workspace }}/build/test-locale
         run: |
           pytest -v
 
       - name: Build and validate with Meson
         run: |
-          meson setup builddir --wipe --prefix=/usr -Dpython_bin=/usr/bin/python3
+          rm -rf builddir
+          meson setup builddir --prefix=/usr -Dpython_bin=/usr/bin/python3
           meson compile -C builddir
           meson test -C builddir --print-errorlogs
