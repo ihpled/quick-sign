@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Sign — Flatpak Repository</title>
+  <link rel="icon" type="image/svg+xml" href="assets/io.github.ihpled.QuickSign.svg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #deddda;
+      --text: #1e1e1e;
+      --muted: #5e5c64;
+      --accent: #1c71d8;
+      --accent-hover: #1a5fb4;
+      --code-bg: #f1f3f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1e1e1e;
+        --card: #282828;
+        --border: #3d3d3d;
+        --text: #f6f5f4;
+        --muted: #b0aeb5;
+        --accent: #3584e4;
+        --accent-hover: #62a0ea;
+        --code-bg: #1a1a1a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Cantarell", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero img {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: ui-monospace, "Adwaita Mono", "JetBrains Mono", monospace;
+    }
+    .shot {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <img src="assets/io.github.ihpled.QuickSign.svg" alt="Quick Sign icon">
+      <div>
+        <h1>Quick Sign</h1>
+        <p class="subtitle">Fast, native GNOME (GTK 4 + libadwaita) app to sign PDFs and fill forms.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="flatpak/io.github.ihpled.QuickSign.flatpakref">Install Flatpak (.flatpakref)</a>
+      <a class="btn btn-secondary" href="https://github.com/ihpled/quick-sign/releases/latest">All Downloads (Windows / DEB / RPM / Arch)</a>
+      <a class="btn btn-secondary" href="https://github.com/ihpled/quick-sign">GitHub Repository</a>
+    </div>
+
+    <section class="card">
+      <h2>Install via Flatpak (Automatic Updates)</h2>
+      <p>Install Quick Sign from this GPG-signed Flatpak repository in one command. Future updates are delivered automatically through <code>flatpak update</code> or GNOME Software.</p>
+      <pre><code>flatpak install --user https://ihpled.github.io/quick-sign/flatpak/io.github.ihpled.QuickSign.flatpakref</code></pre>
+      <p style="margin-top:14px;color:var(--muted);font-size:0.9rem;">Or add the remote explicitly first:</p>
+      <pre><code>flatpak remote-add --user --if-not-exists quick-sign https://ihpled.github.io/quick-sign/flatpak/quick-sign.flatpakrepo
+flatpak install --user quick-sign io.github.ihpled.QuickSign</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Preview</h2>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/main-dark.png">
+        <source media="(prefers-color-scheme: light)" srcset="assets/main-light.png">
+        <img class="shot" src="assets/main-light.png" alt="Quick Sign main window">
+      </picture>
+    </section>
+
+    <footer>
+      Licensed under <a href="https://github.com/ihpled/quick-sign/blob/main/LICENSE">GPL-3.0-or-later</a> ·
+      Repository GPG key: <a href="flatpak/quick-sign-flatpak.gpg">quick-sign-flatpak.gpg</a>
+    </footer>
+  </main>
+</body>
+</html>
