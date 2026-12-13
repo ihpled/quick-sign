@@ -42,7 +42,11 @@ build() {
 
 check() {
   meson test -C "${pkgname}/_build" --print-errorlogs
-  PYTHONPATH="${pkgname}/src" pytest -q "${pkgname}/tests"
+  local _check_root="${srcdir}/_check_install"
+  rm -rf "${_check_root}"
+  meson install -C "${pkgname}/_build" --destdir="${_check_root}" --no-rebuild
+  QUICK_SIGN_LOCALEDIR="${_check_root}/usr/share/locale" \
+    PYTHONPATH="${pkgname}/src" pytest -q "${pkgname}/tests"
 }
 
 package() {

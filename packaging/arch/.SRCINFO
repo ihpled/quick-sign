@@ -1,0 +1,28 @@
+pkgbase = quick-sign
+	pkgdesc = Fast GNOME app to sign PDFs and fill forms
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ihpled/quick-sign
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = desktop-file-utils
+	checkdepends = appstream
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = meson
+	makedepends = ninja
+	makedepends = gettext
+	depends = python
+	depends = python-gobject
+	depends = python-cairo
+	depends = python-pillow
+	depends = python-pypdf
+	depends = python-pdfminer
+	depends = gtk4
+	depends = libadwaita
+	depends = poppler-glib
+	depends = hicolor-icon-theme
+	source = quick-sign::git+https://github.com/ihpled/quick-sign.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = quick-sign
