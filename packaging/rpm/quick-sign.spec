@@ -5,7 +5,7 @@ Summary:        Fast GNOME app to sign PDFs and fill forms
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/ihpled/quick-sign
-Source0:        %{name}-%{version}.tar.gz
+Source0:        https://github.com/ihpled/quick-sign/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  meson >= 0.62
