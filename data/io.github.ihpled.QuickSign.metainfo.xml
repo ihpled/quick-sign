@@ -40,6 +40,26 @@
   <url type="bugtracker">https://github.com/ihpled/quick-sign/issues</url>
   <url type="vcs-browser">https://github.com/ihpled/quick-sign</url>
 
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default" environment="gnome">
+      <caption>Signing and filling a PDF form in Quick Sign (Light mode)</caption>
+      <image width="1200" height="800">https://raw.githubusercontent.com/ihpled/quick-sign/main/data/screenshots/main-light.png</image>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Quick Sign in dark mode with legible signature previews</caption>
+      <image width="1200" height="800">https://raw.githubusercontent.com/ihpled/quick-sign/main/data/screenshots/main-dark.png</image>
+    </screenshot>
+  </screenshots>
+
+  <requires>
+    <display_length compare="ge">680</display_length>
+  </requires>
+
   <recommends>
     <control>pointing</control>
     <control>keyboard</control>
@@ -48,7 +68,7 @@
   <content_rating type="oars-1.1" />
 
   <releases>
-    <release version="0.1.0" date="2026-12-12">
+    <release version="0.1.0" date="2026-12-13">
       <description>
         <p>Initial release with signature library, background cleanup, smart form filling, table cell snapping, editable PDF metadata, and 5 languages.</p>
       </description>

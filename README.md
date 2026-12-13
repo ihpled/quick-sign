@@ -2,6 +2,14 @@
 
 A fast, native GNOME (GTK 4 + libadwaita) application for placing image signatures on PDF documents and filling manual forms with automatic font, size, underline, and table cell detection.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="data/screenshots/main-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="data/screenshots/main-light.png">
+    <img alt="Quick Sign main window" src="data/screenshots/main-light.png" width="900">
+  </picture>
+</p>
+
 ## Key Features
 
 - **Local signature library** (`~/.local/share/quick-sign/signatures/` on Linux, `%APPDATA%\quick-sign\signatures\` on Windows) with previews that stay legible in dark mode, a default signature, remembered last placement width, and an adjustable **baseline offset** per signature.

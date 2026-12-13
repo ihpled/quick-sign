@@ -46,6 +46,7 @@ desktop_file = configure_file(
 install_subdir(
   'src/quick_sign',
   install_dir: pkgdatadir,
+  exclude_directories: ['__pycache__'],
 )
 
 install_data(
