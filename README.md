@@ -1,93 +1,110 @@
 # Quick Sign
 
-App nativa GNOME (GTK 4 + libadwaita) per apporre rapidamente firme da immagine su PDF e compilare moduli con rilevamento automatico di font, dimensione, sottolineature e celle di tabella.
+A fast, native GNOME (GTK 4 + libadwaita) application for placing image signatures on PDF documents and filling manual forms with automatic font, size, underline, and table cell detection.
 
-## Funzionalità principali
-- **Libreria firme locale** (`~/.local/share/quick-sign/signatures/` su Linux, `%APPDATA%\quick-sign\signatures\` su Windows), con anteprime sempre leggibili in modalità scura, firma predefinita, memoria dell'ultima larghezza e **offset della linea di base** regolabile per ogni firma.
-- **Pulizia automatica all'importazione:** rimozione graduale dello sfondo chiaro (foto/scansioni su carta), ritaglio automatico margini e cambio inchiostro (*Originale / Nero / Blu*).
-- **Inserimento rapido di testo, data odierna e spunte (`✓`/`✗`):**
-  - Rileva automaticamente font, dimensione e colore dal testo del PDF (con matching Pango/Fontconfig) e fallback pulito sui PDF scansionati.
-  - **Aggancio magnetico** a sottolineature (`____`, `....`, `----`), linee vettoriali e **celle di tabella vuote** (tieni premuto `Alt` per posizionamento libero).
-  - Passando il mouse su un testo già inserito in modalità `T` si può subito selezionare, spostare o modificare con doppio clic.
-- **Salvataggio esplicito WYSIWYG non distruttivo** (`Salva…`):
-  - **Salva copia finale…** (PDF pulito senza metadati, pronto da inviare).
-  - **Salva copia modificabile…** (include layer separato e metadati compressi per riaprire e modificare in seguito in Quick Sign).
-- **Multilingua (I18N):** rilevamento automatico della lingua di sistema con supporto a **Italiano, Inglese, Tedesco, Francese e Spagnolo**.
+## Key Features
 
-## Avvio e Sviluppo su Linux (GNOME)
+- **Local signature library** (`~/.local/share/quick-sign/signatures/` on Linux, `%APPDATA%\quick-sign\signatures\` on Windows) with previews that stay legible in dark mode, a default signature, remembered last placement width, and an adjustable **baseline offset** per signature.
+- **Automatic cleanup on import:** smooth removal of light paper backgrounds (from photos or scans), automatic margin cropping, and ink recoloring (*Original / Black / Blue*).
+- **Quick insertion of text, today's date, and checkmarks (`✓` / `✗`):**
+  - Automatically matches font family, size, and color from surrounding PDF text (via Pango/Fontconfig), with a clean fallback for scanned PDFs.
+  - **Magnetic snapping** to underlines (`____`, `....`, `----`), vector rules, and **empty table cells** (hold `Alt` for free positioning).
+  - Hovering over placed text in `T` mode lets you immediately select, drag, or double-click to edit it.
+- **Explicit non-destructive WYSIWYG export (`Save…`):**
+  - **Save final copy…** produces a clean PDF with no extra metadata, ready to send.
+  - **Save editable copy…** embeds a separate layer and compressed Quick Sign metadata so you can reopen and keep editing later.
+- **Internationalization (I18N):** automatic system locale detection with full support for **English, Italian, German, French, and Spanish**.
+
+## Running & Developing on Linux (GNOME)
+
 ```bash
-# Avvio
-quick-sign [percorso/file.pdf]
+# Launch
+quick-sign [path/to/file.pdf]
 
-# Test automatici
+# Run automated tests
 .venv/bin/pytest -v
 
-# Compilazione traduzioni e installazione utente (~/.local)
+# Compile translations and install for the current user (~/.local)
 meson setup builddir --wipe --prefix="$HOME/.local" -Dpython_bin="$PWD/.venv/bin/python"
 meson compile -C builddir
 meson test -C builddir
 meson install -C builddir
 ```
 
-## Build Flatpak (Linux universale)
-Il manifest Flatpak è in `packaging/flatpak/io.github.ihpled.QuickSign.yml` (basato su `org.gnome.Platform//50` con sandbox stretta tramite portali XDG).
+## Packaging on Linux
+
+### Flatpak (Universal Linux)
+
+The Flatpak manifest is in `packaging/flatpak/io.github.ihpled.QuickSign.yml` (based on `org.gnome.Platform//50` with a strict XDG portal sandbox).
+
 ```bash
-# Crea il bundle autonomo dist/QuickSign.flatpak
+# Build the standalone bundle dist/QuickSign.flatpak
 bash packaging/flatpak/build-flatpak.sh
 
-# Installa il bundle appena creato
+# Install the generated bundle
 flatpak install --user --reinstall dist/QuickSign.flatpak
 ```
 
-## Build RPM (Fedora e openSUSE)
-Lo spec file è in `packaging/rpm/quick-sign.spec` (pacchetto `noarch`, compatibile sia con **Fedora** sia con **openSUSE Tumbleweed/Leap** tramite blocchi `%if 0%{?suse_version}`).
+### RPM (Fedora & openSUSE)
+
+The spec file is in `packaging/rpm/quick-sign.spec` (`noarch` package, compatible with both **Fedora** and **openSUSE Tumbleweed/Leap** via `%if 0%{?suse_version}` conditionals).
+
 ```bash
-# Crea dist/quick-sign-*.fc*.noarch.rpm e .src.rpm (Fedora)
+# Build dist/quick-sign-*.fc*.noarch.rpm and .src.rpm (Fedora)
 bash packaging/rpm/build-rpm.sh
 
-# Crea dist/quick-sign-*.opensuse.noarch.rpm (openSUSE)
+# Build dist/quick-sign-*.opensuse.noarch.rpm (openSUSE)
 bash packaging/rpm/build-rpm.sh --opensuse
 
-# Installazione su Fedora / openSUSE
+# Install on Fedora / openSUSE
 sudo dnf install dist/quick-sign-*.fc*.noarch.rpm
 sudo zypper install dist/quick-sign-*.opensuse.noarch.rpm
 ```
 
-## Build DEB (Ubuntu 24.04+ / Debian)
-Lo script `packaging/deb/build-deb.sh` crea un pacchetto `Architecture: all` standard (funziona sia su Debian/Ubuntu sia direttamente da Fedora):
+### DEB (Ubuntu 24.04+ / Debian)
+
+`packaging/deb/build-deb.sh` builds a standard `Architecture: all` package (works both on Debian/Ubuntu and directly from Fedora):
+
 ```bash
-# Crea dist/quick-sign_*_all.deb
+# Build dist/quick-sign_*_all.deb
 bash packaging/deb/build-deb.sh
 
-# Installazione su Ubuntu/Debian (risolve in automatico le dipendenze via apt)
+# Install on Ubuntu/Debian (automatically resolves dependencies via apt)
 sudo apt install ./dist/quick-sign_*_all.deb
 ```
 
-## Build Arch Linux (`PKGBUILD` / `.pkg.tar.zst`)
-Il file `packaging/arch/PKGBUILD` usa tutte le dipendenze ufficiali dei repository Arch (`extra`) e funziona su Arch, Manjaro, EndeavourOS e derivate:
+### Arch Linux (`PKGBUILD` / `.pkg.tar.zst`)
+
+`packaging/arch/PKGBUILD` uses only official Arch (`extra`) repository dependencies and works on Arch, Manjaro, EndeavourOS, and derivatives:
+
 ```bash
-# Compilazione nativa su Arch Linux (da tag v0.1.0)
+# Native build on Arch Linux (from tag v0.1.0)
 cd packaging/arch && makepkg -si
 
-# Oppure generazione diretta del pacchetto dist/quick-sign-*-any.pkg.tar.zst (anche da Fedora)
+# Or generate dist/quick-sign-*-any.pkg.tar.zst directly (even from Fedora)
 bash packaging/arch/build-arch.sh
 sudo pacman -U dist/quick-sign-*-any.pkg.tar.zst
 ```
 
-## Build di tutti i pacchetti Linux in un colpo solo
+### Build All Linux Packages at Once
+
 ```bash
 bash packaging/build-all-linux.sh
 ```
-Genera tutti i pacchetti Linux (`.rpm` Fedora, `.rpm` openSUSE, `.deb`, `.pkg.tar.zst`, `.flatpak`) e il file `dist/SHA256SUMS`.
 
-## Build per Windows (x64)
+Generates all Linux packages (Fedora `.rpm`, openSUSE `.rpm`, `.deb`, `.pkg.tar.zst`, `.flatpak`) along with `dist/SHA256SUMS`.
 
-### Opzione A: Automatica con GitHub Actions
-Carica il repository su GitHub e avvia manualmente il workflow **Build Windows Bundle** (`.github/workflows/build-windows.yml`) o crea un tag `v*`: genera e carica come artifact sia `QuickSign-windows-x64.zip` (portatile) sia `QuickSign-Setup-x64.exe` (installer senza privilegi di amministratore).
+## Building for Windows (x64)
 
-### Opzione B: Locale in una VM Windows (MSYS2 UCRT64)
-1. Installa [MSYS2](https://www.msys2.org/) (e opzionalmente [Inno Setup 6](https://jrsoftware.org/isinfo.php) per l'installer `.exe`).
-2. Apri la shell **MSYS2 UCRT64** ed esegui:
+### Option A: Automated via GitHub Actions
+
+Trigger the **Build Windows Bundle** workflow (`.github/workflows/build-windows.yml`) manually or by pushing a `v*` tag. It builds and uploads both `QuickSign-windows-x64.zip` (portable) and `QuickSign-Setup-x64.exe` (per-user installer, no admin privileges required).
+
+### Option B: Local Build on Windows (MSYS2 UCRT64)
+
+1. Install [MSYS2](https://www.msys2.org/) (and optionally [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the `.exe` installer).
+2. Open the **MSYS2 UCRT64** shell and run:
+
 ```bash
 pacman -S --needed \
   mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-python-pip \
@@ -103,4 +120,9 @@ pacman -S --needed \
 pip install --break-system-packages pypdf pdfminer.six
 bash packaging/windows/build-windows.sh
 ```
-Troverai il pacchetto portatile in `dist/QuickSign-windows-x64.zip` (e l'installer in `dist/QuickSign-Setup-x64.exe` se Inno Setup è presente).
+
+The portable archive will be created at `dist/QuickSign-windows-x64.zip` (and `dist/QuickSign-Setup-x64.exe` if Inno Setup is installed).
+
+## License
+
+Quick Sign is free software licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full text.
