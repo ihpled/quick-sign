@@ -188,6 +188,10 @@ class PdfCanvas(Gtk.DrawingArea):
     def set_zoom(self, zoom: float) -> None:
         self._zoom = max(0.3, min(4.0, float(zoom)))
         self._update_content_size()
+        if self._text_popover is not None:
+            self._text_popover.set_pointing_to(
+                self._pointing_rect_for_text(self._text_popover.annotation)
+            )
         self.queue_draw()
 
     @property
@@ -813,8 +817,7 @@ class PdfCanvas(Gtk.DrawingArea):
             self._text_popover = None
             pop.popdown()
 
-    def _open_text_popover(self, ann: PlacedText) -> None:
-        self._close_text_popover()
+    def _pointing_rect_for_text(self, ann: PlacedText) -> Gdk.Rectangle:
         x0, y0, x1, y1 = measure_annotation_bbox(self._measure_cr, ann)
         wx0, wy0 = self.page_to_widget(x0, y0)
         wx1, wy1 = self.page_to_widget(x1, y1)
@@ -824,6 +827,11 @@ class PdfCanvas(Gtk.DrawingArea):
         rect.y = int(round(wy0))
         rect.width = max(12, int(round(wx1 - wx0)))
         rect.height = max(12, int(round(wy1 - wy0)))
+        return rect
+
+    def _open_text_popover(self, ann: PlacedText) -> None:
+        self._close_text_popover()
+        rect = self._pointing_rect_for_text(ann)
 
         def _on_changed(updated: PlacedText) -> None:
             self._last_text_style = updated.style.clone()

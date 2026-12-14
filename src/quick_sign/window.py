@@ -343,7 +343,12 @@ class QuickSignWindow(Adw.ApplicationWindow):
             on_signature_dropped=self._on_signature_dropped,
             on_text_hover_select_changed=self._on_text_hover_select_changed,
         )
-        self._scrolled.set_child(self._canvas)
+        # Disable GtkViewport's default scroll-to-focus so clicking the zoomed
+        # canvas or closing the text popover (Esc/Enter) never jumps to (0, 0).
+        viewport = Gtk.Viewport()
+        viewport.set_scroll_to_focus(False)
+        viewport.set_child(self._canvas)
+        self._scrolled.set_child(viewport)
         self._doc_box.append(self._scrolled)
 
         # Compact bottom bar: page navigation, zoom controls, smart analysis status

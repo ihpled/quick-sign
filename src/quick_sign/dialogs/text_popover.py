@@ -159,6 +159,10 @@ class TextEditPopover(Gtk.Popover):
                 best_idx = idx
         return best_idx
 
+    @property
+    def annotation(self) -> PlacedText:
+        return self._ann
+
     def focus_entry(self) -> None:
         self._entry.grab_focus()
         self._entry.select_region(0, -1)
